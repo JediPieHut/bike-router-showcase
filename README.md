@@ -1,10 +1,10 @@
 # NextBike Router
 
-![NextBike Router map and navigation previews on Android.](assets/cover.jpg)
+[![NextBike Router map and navigation previews on Android.](assets/cover.jpg)](assets/nextbike-router-presentation.pdf)
 
 I built this Android route planner for bike-share shifts in Berlin. The part I’m showing here starts with a map, a set of stops and a simple question: where should I go next?
 
-[Walk through the map and route preview](WALKTHROUGH.md)
+[View the presentation (PDF)](assets/nextbike-router-presentation.pdf) · [Walk through the map and route preview](WALKTHROUGH.md)
 
 ## What the demo shows
 

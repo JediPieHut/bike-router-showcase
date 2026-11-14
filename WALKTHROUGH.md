@@ -22,4 +22,4 @@ See the next pin and its surrounding streets. **Choose navigation app** opens th
 
 Cropped screenshots from an offline Android demo. Basemap © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) and [Protomaps](https://protomaps.com/).
 
-[Back to NextBike Router](README.md)
+[View the presentation (PDF)](assets/nextbike-router-presentation.pdf) · [Back to NextBike Router](README.md)
