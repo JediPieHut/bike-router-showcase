@@ -1,38 +1,44 @@
 # Nextbike Router
 
-The nearest bike on the map is not always the quickest one to reach by road. I built an Android route planner for my own bike-share service shifts in Berlin. A stop might need a battery, an inspection or space in the van. That changes which stop makes sense next.
+[Interactive demo](https://brookewhatnall.com/router/) and [video](https://brookewhatnall.com/router/#videoSlot), with fictional bikes in Prenzlauer Berg.
 
-[Try the shift walkthrough](https://brookewhatnall.com/router/#stage) · [Compare two routes](https://brookewhatnall.github.io/nextbike-router-showcase/site/) · [Read the engineering case study](docs/CASE-STUDY.md)
+I built this Android route planner for my own bike-share service shifts. When the van is full, a nearby pickup has to wait until a delivery frees space. A bike can be rented while I am driving to it. I use AI coding agents, choose what to build and test it on shift. Within two weeks I was using a prototype daily.
+
+[View the presentation (PDF)](assets/nextbike-router-presentation.pdf) · [See the Android screenshots](WALKTHROUGH.md) · [Read the case study](docs/CASE-STUDY.md)
 
 [![Android demo showing station balances, a stop preview and the map](assets/cover.jpg)](https://brookewhatnall.com/router/)
 
-## Two ways to try it
+## Try a battery swap
 
-**Plan a shift.** In the [browser walkthrough](https://brookewhatnall.com/router/), choose **Plan battery swaps**. Follow the next stop, then try changing the order. The [Android screenshots](WALKTHROUGH.md) and [short presentation](assets/nextbike-router-presentation.pdf) show the original mobile interface with fictional records.
+Open the [guided tour](https://brookewhatnall.com/router/#stage) and choose **Plan battery swaps**. On a phone, tap **Tour** first. Follow the van to the next stop, then hold a pin to change the order. The demo uses fictional bikes and the same map style as the Android app.
 
-**Test one decision.** The smaller [route simulator](https://brookewhatnall.github.io/nextbike-router-showcase/site/) in this repository gives you six bikes. Should they all go to the station with the largest shortfall, or should you fill two closer stations? Switch the rule, compare the route and undo a drop. The roads and times in this example are invented.
+The last part of the video shows an idea for forecasting demand. I have not built or tested that part.
+
+## How much difference does the order make?
+
+On the same 30 fictional stops, choosing the nearest bike by straight-line distance meant 72.6 minutes of estimated driving. Bike Router planned a route of 57.2 minutes in 0.07 seconds. The [comparison](docs/CASE-STUDY.md#what-the-android-planner-was-tested-against) measures driving time, not the length of a shift.
+
+## Compare two deliveries
+
+The [station simulator](https://brookewhatnall.github.io/nextbike-router-showcase/site/) in this repository gives you six bikes. Do you take them all to the station that needs nine, or split them between two closer stations?
+
+Switch between **Fill biggest gaps first** and **Fill nearby first**. Record a drop and watch the station count and van load change together. Undo the drop to try the other route.
 
 ![Nearby-first allocation across two stations](docs/screenshots/route-comparison.png)
 
-## What I tested
+[See the phone layout](docs/screenshots/mobile.png)
 
-On one set of 30 fictional stops, the route planner reduced estimated driving time from 72.6 to 57.2 minutes compared with choosing the nearest bike by straight-line distance. The [comparison](docs/CASE-STUDY.md#what-the-android-planner-was-tested-against) uses road travel estimates. It does not measure a working shift.
-
-I chose the requirements, tested the app on shift and decided which changes to ship. AI coding assistants helped me implement and review the software. This is an independent project with no operator endorsement. The Android source and live integrations are private.
-
-## Run the demo
+## Run the simulator locally
 
 ```sh
 python3 -m http.server 18473 --bind 127.0.0.1 --directory site
 ```
 
-Open <http://127.0.0.1:18473/>. No install or account is needed to run the site. Select a station pin to read its count and target. Keep six bikes in the van and switch between **Fill biggest gaps first** and **Fill nearby first** to compare the stops and travel time. Record a drop, then undo it to restore the station count and van load.
-
-[Engineering case study](docs/CASE-STUDY.md) · [Phone-width screenshot](docs/screenshots/mobile.png)
+Open <http://127.0.0.1:18473/> and select a station pin to compare its bike count with its target. The simulator runs without an account or a connection to a fleet service. Reloading clears your changes.
 
 ## Run the tests
 
-Stop the manual server first. Playwright starts its own loopback server and blocks off-origin requests during tests.
+Stop the manual server first. Playwright starts its own local server and blocks requests to other sites.
 
 ```sh
 npm ci
@@ -42,7 +48,12 @@ npm run test:planner
 CAPTURE=1 npm test
 ```
 
-Set `CHROMIUM_PATH` to an existing Chromium executable to use that instead of installing one. `CAPTURE=1` refreshes the screenshots from real Chromium sessions.
+If you already have Chromium, set `CHROMIUM_PATH` to its executable instead of installing another copy. `CAPTURE=1` refreshes the screenshots.
 
-The schematic and all data are fictional. The browser does not open directions, connect to a fleet service or persist a shift. This checkout does not contain the Android app, an APK or private app source. The pin drawing and bike mark come from the earlier web demo. The route preview uses a small fictional graph and a heuristic, not the Android production planner.
+## About the project
+
+This is my own project and not an official Nextbike product.
+
+The simulator uses the bike symbol and pins from the full demo. It has its own routing code, fictional roads and invented travel times. The Android source, APK and live integrations are private.
+
 Android basemap © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) and [Protomaps](https://protomaps.com/).

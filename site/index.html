@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Try a fictional bike-share shift: read station counts, compare routes and record a simulated drop-off.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Bike Router | Field planning case study</title>
+  <title>Bike Router | Compare two delivery routes</title>
   <link rel="icon" href="bike.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script defer src="pins.js"></script>
@@ -20,12 +20,12 @@
   </header>
   <main>
     <section class="intro" aria-labelledby="title">
-      <p class="kicker">Field tools / 01</p>
+      <p class="kicker"><a href="https://brookewhatnall.com/router/">Try Bike Router</a> &nbsp;·&nbsp; <a href="https://brookewhatnall.com/router/#videoSlot">Watch the video</a></p>
       <h1 id="title">Where should the van go next?</h1>
-      <p>Compare station counts with their targets, decide where to drop the bikes in the van, and see what that choice does to the route.</p>
+      <p>You have six bikes in the van. One station needs nine. Two closer stations need four each. Try both routes and see which stations are still short.</p>
     </section>
     <section class="sim" id="simulator" aria-labelledby="sim-title">
-      <header class="section-head"><div><p class="kicker">Interactive demo</p><h2 id="sim-title">Station rebalance</h2></div><span class="badge">Fictional scenario</span></header>
+      <header class="section-head"><div><p class="kicker">Interactive demo</p><h2 id="sim-title">Plan a delivery</h2></div><span class="badge">Fictional scenario</span></header>
       <noscript><p>Turn on JavaScript to run the simulator. The case study is still available below.</p></noscript>
       <div class="workspace">
         <section class="map-box" aria-label="Station map">
@@ -51,7 +51,7 @@
         <div class="panel">
           <div class="controls">
             <label for="van">Bikes in van</label><select id="van"><option>0</option><option>3</option><option selected>6</option><option>10</option><option>14</option><option>20</option></select>
-            <fieldset><legend>Where to allocate bikes</legend><label><input type="radio" name="policy" value="gap" checked> Fill biggest gaps first</label><label><input type="radio" name="policy" value="near"> Fill nearby first</label></fieldset>
+            <fieldset><legend>Which stations come first?</legend><label><input type="radio" name="policy" value="gap" checked> Fill biggest gaps first</label><label><input type="radio" name="policy" value="near"> Fill nearby first</label></fieldset>
           </div>
           <section class="preview" aria-label="Route preview">
             <h3>Route preview</h3>
@@ -72,10 +72,10 @@
     <article id="case-study">
       <p class="kicker">Engineering case study</p>
       <h2>Counts, targets and the next stop</h2>
-      <p>I built a route planner for my own bike-share shifts in Berlin. Its station map puts the count next to the target, and a route preview lets the rider or driver check the next stop before opening directions. This browser demo isolates the allocation decision and simulates a drop. It is not the Android app or an official bike-share tool.</p>
+      <p>I built Bike Router for my own shifts in Berlin. On my phone I can see how many bikes a station has, how many it needs and where to go next. This simulator lets you try just the delivery part of that job.</p>
       <div class="case-grid">
-        <section><h3>Split allocation from routing</h3><p>Decide which stations get the bikes first. Then order those stops by travel time. With six bikes, the biggest-gap rule puts all six at Mill Gate. The nearby rule fills Lark Square and takes the remaining two to Ferry Yard. The map and stop list come from the same plan.</p></section>
-        <section><h3>Make the result reversible</h3><p>A recorded drop increases the station count and reduces the van load. Undo restores both. There is no account, live fleet feed or saved shift. The roads, times and counts are invented, and the simulator is not for navigation.</p></section>
+        <section><h3>Who gets the six bikes?</h3><p>Give all six to Mill Gate and the trip takes 16 minutes. Deliver four to Lark Square and two to Ferry Yard and it takes seven. The shorter trip leaves Mill Gate with just one bike.</p></section>
+        <section><h3>Try the other route</h3><p>Record a drop and watch the station count rise as the van empties. Undo your drops to try a different plan. The roads, times and bike counts are fictional. Nothing is saved when you reload.</p></section>
       </div>
       <p><a href="https://brookewhatnall.com/router/#stage">Try the full shift walkthrough</a> · <a href="https://github.com/brookewhatnall/nextbike-router-showcase/blob/main/docs/CASE-STUDY.md">See the 30-stop comparison</a></p>
     </article>

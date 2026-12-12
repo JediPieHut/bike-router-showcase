@@ -108,7 +108,7 @@ function replan(change) {
   const route = plan(state.load, state.policy);
   if (route.stops.length) state.selected = route.stops[0].id;
   draw();
-  text('announce', `Planned ${bikes(route.total)} across ${route.stops.length} stops.`);
+  text('announce', `Planned ${bikes(route.total)} across ${route.stops.length} ${route.stops.length === 1 ? 'stop' : 'stops'}.`);
 }
 $('van').addEventListener('change', event => replan({ load: Number(event.target.value) }));
 for (const radio of document.querySelectorAll('input[name=policy]')) {

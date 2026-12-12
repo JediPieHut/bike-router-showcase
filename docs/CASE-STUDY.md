@@ -1,10 +1,14 @@
-# Engineering case study: station counts and the next stop
+# Nextbike Router: choosing the next stop
 
-A station’s count has little meaning without a target. Six bikes can be enough at one station and a shortfall at another. I built an Android app for my shifts in Berlin around decisions like this: check the map, compare count with target, preview the next stop, then hand the stop to a navigation app. I set the requirements, tested on shift and decided what shipped. AI coding agents helped write and review the software.
+[Try the Android walkthrough](https://brookewhatnall.com/router/) · [Watch the video](https://brookewhatnall.com/router/#videoSlot) · [View the presentation (PDF)](../assets/nextbike-router-presentation.pdf)
+
+A damaged bike can be just around the corner and still be the wrong one to pick up next. If my van is full, I need to drop a bike off first. By the time I get there, someone may have rented another bike on my list.
+
+I built an Android app for my bike-share shifts in Berlin. It plans around the space in the van and checks whether the next bikes are still there. I used AI coding agents to help write and review the code. On shift I tested the route suggestions and decided what needed changing.
 
 ## What the Android planner was tested against
 
-[The original demonstration](https://brookewhatnall.com/router/#engine) compares four ways to order the same 30 fictional stops on Berlin streets. Each run starts in the same place and finishes at its last stop. One OSRM road travel matrix scores every ordering. The times below come from that recorded run, not the small simulator in this repository.
+[The driving time comparison](https://brookewhatnall.com/router/#engine) uses 30 fictional stops on Berlin streets. Each route starts in the same place and ends at its last stop. I used the same set of road travel estimates from OSRM to compare all four routes.
 
 | Ordering | Estimated driving time | Distance | Time spent planning |
 |---|---:|---:|---:|
@@ -13,32 +17,33 @@ A station’s count has little meaning without a target. Six bikes can be enough
 | Router, longer search | 56.0 min | 24.0 km | 0.94 s |
 | Google OR-Tools | 54.5 min | 23.3 km | 10 s |
 
-The faster Router setting gave up 1.2 minutes of estimated driving time compared with its longer search. That matters when the driver has to replan because a bike has moved. The OR-Tools run is a point of comparison, not proof of an optimum. The table excludes parking, service time and traffic changes.
+On this run, spending nearly a second planning instead of 0.07 seconds saved another 1.2 minutes of estimated driving. If a bike moves, the route may need to change again before I reach it. That is why I tested how quickly the app could give me a new plan.
 
-## One decision you can try
+The ten-second OR-Tools search gives me a comparison, not a proven shortest route. Parking, time spent working on bikes and changes in traffic all affect a shift. I used the app at work, but I did not measure whole shifts in a controlled trial or test it across a team.
 
-The browser demo isolates a drop-off run. Mill Gate has 1 bike against a target of 10. Lark Square has 2 against a target of 6, and Ferry Yard has 4 against a target of 8. With six bikes in the van, the two allocation rules give different answers:
+## Six bikes, three stations
 
-| Allocation rule | Drops | Travel time in the fixture |
+The [station simulator](https://brookewhatnall.github.io/nextbike-router-showcase/site/) lets you try a different decision. Mill Gate has one bike and needs ten. Lark Square and Ferry Yard each need four more to reach their targets. You have six in the van.
+
+| Allocation rule | Drops | Simulated driving time |
 | --- | --- | ---: |
 | Fill biggest gaps first | 6 at Mill Gate | 16 min |
 | Fill nearby first | 4 at Lark Square, 2 at Ferry Yard | 7 min |
 
-The 7-minute route leaves Mill Gate untouched. The 16-minute route reduces Mill Gate’s gap but leaves the two nearer stations as they were. These times are sums of invented road weights, not scraped driving times or an efficiency benchmark. At ten bikes both plans take 16 fictional minutes, but still allocate the bikes differently.
+The shorter route leaves Mill Gate with just one bike. The longer route takes all six bikes to Mill Gate and leaves both nearby stations short. Try changing the van load to ten. Both routes now take 16 minutes, but the bikes still end up in different places.
 
-## How the preview works
+## How the simulator works
 
-[`plan.mjs`](../site/plan.mjs) contains the fixture, including the road graph. A shortest-path table stores both a cost and a path for each pair of nodes. The allocation pass excludes stations at or above target and caps each drop at the smaller of the remaining load and the station’s shortfall. **Fill nearby first** compares each station’s cost from the starting van position. After allocation, nearest-neighbour gives a visit order and a 2-opt pass tries reversals that lower the open-route cost. The route starts at the van and ends at the last stop. The heuristic does not guarantee a globally optimal allocation or route.
+I used a fictional district so you can change the plan without contacting a map or fleet service. The simulator borrows the pins and bike symbol from the full demo. Its roads and travel times are invented. It runs locally and cannot give directions.
 
-The orange route line is built from the same legs that produce its total. The stop list makes the sequence explicit, even when the line passes through another station without stopping. Recording a drop changes the displayed station and van counts together. The simulator freezes the starting plan after the first drop so changing a control cannot move a recorded delivery to another stop. Undo restores the previous state. Reset or reload returns to the fixture.
+[The planner](../site/plan.mjs) makes two decisions in order:
 
-## Why a separate browser demo
+1. **Which stations get bikes?** It skips stations that have enough, then ranks the rest by shortfall or by travel time from the van’s starting point. Each station gets only what it needs, up to the number of bikes left in the van.
+2. **In what order?** The planner starts with the nearest selected station, then picks the nearest remaining one at each stop. It tries reversing sections of the route and keeps changes that save time. This is called 2-opt. It can improve a route without finding the best possible one.
 
-The earlier browser reproduction already had an interactive tour, route previews and a shared pin style. This version keeps its bike mark, station pins and routing approach, then replaces its data and map dependencies with a made-up district. The static site can run on a laptop without sending requests to a map or routing service. It contains no production code, worker identities, operational records or directions. The original Android workflow and the earlier web reproduction are distinct from this simulator.
+A table stores the shortest path and travel time between each pair of points. The orange line and the total minutes use the same paths. If the line passes a station, check the stop list to see whether you actually have a delivery there.
 
-## What changed on shift
-
-I used the app on my own shifts to choose the next stop and revise the route as conditions changed. The 30-stop comparison measures estimated driving time only. I did not run a controlled study of full shifts or measure a team-wide result.
+Record a drop and the station gains exactly the number of bikes the van loses. The controls lock so you cannot accidentally move that delivery to a different station. Undo the drops to change the plan, or reset to start again.
 
 ## What changes with two drivers?
 
