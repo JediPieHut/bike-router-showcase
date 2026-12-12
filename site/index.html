@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try a fictional bike-share shift: read station counts, compare routes and record a simulated drop-off.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Bike Router | Field planning case study</title>
+  <link rel="icon" href="bike.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="pins.js"></script>
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#simulator">Skip to the simulator</a>
+  <header class="top">
+    <a class="brand" href="#top" id="top"><img src="bike.svg" width="32" height="32" alt=""> Bike Router</a>
+    <nav aria-label="Page"><a href="#simulator">Simulator</a><a href="#case-study">Case study</a></nav>
+    <span class="credit">Brooke Whatnall</span>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <p class="kicker">Field tools / 01</p>
+      <h1 id="title">Where should the van go next?</h1>
+      <p>Compare station counts with their targets, decide where to drop the bikes in the van, and see what that choice does to the route.</p>
+    </section>
+    <section class="sim" id="simulator" aria-labelledby="sim-title">
+      <header class="section-head"><div><p class="kicker">Interactive demo</p><h2 id="sim-title">Station rebalance</h2></div><span class="badge">Fictional scenario</span></header>
+      <noscript><p>Turn on JavaScript to run the simulator. The case study is still available below.</p></noscript>
+      <div class="workspace">
+        <section class="map-box" aria-label="Station map">
+          <div class="map-head"><span>01 / Alder district</span><span>Not to scale</span></div>
+          <div class="map-plane">
+            <svg id="district" viewBox="0 0 840 480" aria-hidden="true">
+              <defs><pattern id="mesh" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#23384a" stroke-width="1"/></pattern></defs>
+              <rect width="840" height="480" fill="url(#mesh)"/>
+              <path class="water" d="M543 -20C502 95 557 154 547 228S506 377 531 505"/>
+              <path class="park" d="M67 70H205V199H67ZM695 252H806V312H695ZM302 383H470V452H302Z"/>
+              <path class="minor" d="M35 42H815M35 75H205M35 199H474M35 236H476M35 296H486M35 411H286M35 452H474M65 42V461M108 43V323M183 200V453M220 42V270M352 42V312M394 42V313M470 42V461M613 42H809M594 77H809M602 188H810M589 250H810M597 301H810M588 399H810M587 450H810M594 42V460M712 42V460M804 42V460"/>
+              <g id="roads"></g>
+              <polyline data-testid="route-line" id="route-line" fill="none" />
+              <g class="map-names"><text x="88" y="105">REED PARK</text><text x="728" y="231">EAST BANK</text><text x="518" y="87" transform="rotate(76 518 87)">ALDER CANAL</text></g>
+              <circle cx="108" cy="342" r="11" fill="#d5e8ff" stroke="#182c43" stroke-width="4"/>
+              <text class="depot-label" x="108" y="375" text-anchor="middle">Van start</text>
+            </svg>
+            <div id="pins"></div>
+          </div>
+          <div class="map-footer"><span><i class="swatch"></i> Planned route</span><span>Pin = bikes over or under target</span></div>
+          <div class="station-detail" aria-live="polite"><div><p class="kicker">Selected station</p><h3 id="station-name"></h3><span data-testid="station-balance" id="station-balance"></span></div><div class="station-score"><strong data-testid="station-count" id="station-count"></strong><span>Bikes / target</span></div></div>
+        </section>
+        <div class="panel">
+          <div class="controls">
+            <label for="van">Bikes in van</label><select id="van"><option>0</option><option>3</option><option selected>6</option><option>10</option><option>14</option><option>20</option></select>
+            <fieldset><legend>Where to allocate bikes</legend><label><input type="radio" name="policy" value="gap" checked> Fill biggest gaps first</label><label><input type="radio" name="policy" value="near"> Fill nearby first</label></fieldset>
+          </div>
+          <section class="preview" aria-label="Route preview">
+            <h3>Route preview</h3>
+            <div class="stats">
+              <div><strong data-testid="planned-total" id="planned-total"></strong><span>Planned drops</span></div>
+              <div><strong data-testid="van-remaining" id="van-remaining"></strong><span>In van now</span></div>
+              <div><strong id="drive-time"></strong><span>Demo drive time</span></div>
+            </div>
+            <p class="comparison" id="comparison"></p>
+            <ol id="stops" aria-label="Planned stops"></ol>
+            <p id="empty" hidden>Load bikes to plan a route.</p>
+          </section>
+          <div class="actions"><button type="button" class="primary" id="record">Record next drop</button><button type="button" id="undo">Undo drop</button><button type="button" class="reset" id="reset">Reset scenario</button></div>
+          <p class="sr" role="status" id="announce"></p>
+        </div>
+      </div>
+    </section>
+    <article id="case-study">
+      <p class="kicker">Engineering case study</p>
+      <h2>Counts, targets and the next stop</h2>
+      <p>I built a route planner for my own bike-share shifts in Berlin. Its station map puts the count next to the target, and a route preview lets the rider or driver check the next stop before opening directions. This browser demo isolates the allocation decision and simulates a drop. It is not the Android app or an official bike-share tool.</p>
+      <div class="case-grid">
+        <section><h3>Split allocation from routing</h3><p>Decide which stations get the bikes first. Then order those stops by travel time. With six bikes, the biggest-gap rule puts all six at Mill Gate. The nearby rule fills Lark Square and takes the remaining two to Ferry Yard. The map and stop list come from the same plan.</p></section>
+        <section><h3>Make the result reversible</h3><p>A recorded drop increases the station count and reduces the van load. Undo restores both. There is no account, live fleet feed or saved shift. The roads, times and counts are invented, and the simulator is not for navigation.</p></section>
+      </div>
+      <p><a href="https://brookewhatnall.com/router/#stage">Try the full shift walkthrough</a> · <a href="https://github.com/brookewhatnall/nextbike-router-showcase/blob/main/docs/CASE-STUDY.md">See the 30-stop comparison</a></p>
+    </article>
+  </main>
+  <footer>Bike Router · Independent portfolio project by Brooke Whatnall · No operator endorsement</footer>
+</body>
+</html>
