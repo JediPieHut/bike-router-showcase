@@ -16,11 +16,11 @@ The last part of the video shows an idea for forecasting demand. I have not buil
 
 ## How much difference does the order make?
 
-On the same 30 fictional stops, choosing the nearest bike by straight-line distance meant 72.6 minutes of estimated driving. Bike Router planned a route of 57.2 minutes in 0.07 seconds. The [comparison](docs/CASE-STUDY.md#what-the-android-planner-was-tested-against) measures driving time, not the length of a shift.
+On the same 30 fictional stops, choosing the nearest bike by straight-line distance meant 72.6 minutes of estimated driving. Nextbike Router planned a route of 57.2 minutes in 0.07 seconds. The [comparison](docs/CASE-STUDY.md#what-the-android-planner-was-tested-against) measures driving time, not the length of a shift.
 
 ## Compare two deliveries
 
-The [station simulator](https://brookewhatnall.github.io/nextbike-router-showcase/site/) in this repository gives you six bikes. Do you take them all to the station that needs nine, or split them between two closer stations?
+The [station simulator](https://jedipiehut.github.io/nextbike-router-showcase/site/) in this repository gives you six bikes. Do you take them all to the station that needs nine, or split them between two closer stations?
 
 Switch between **Fill biggest gaps first** and **Fill nearby first**. Record a drop and watch the station count and van load change together. Undo the drop to try the other route.
 

@@ -23,7 +23,7 @@ The ten-second OR-Tools search gives me a comparison, not a proven shortest rout
 
 ## Six bikes, three stations
 
-The [station simulator](https://brookewhatnall.github.io/nextbike-router-showcase/site/) lets you try a different decision. Mill Gate has one bike and needs ten. Lark Square and Ferry Yard each need four more to reach their targets. You have six in the van.
+The [station simulator](https://jedipiehut.github.io/nextbike-router-showcase/site/) lets you try a different decision. Mill Gate has one bike and needs ten. Lark Square and Ferry Yard each need four more to reach their targets. You have six in the van.
 
 | Allocation rule | Drops | Simulated driving time |
 | --- | --- | ---: |
