@@ -1,6 +1,6 @@
 # Map and route preview
 
-[Try Nextbike Router](https://brookewhatnall.com/router/) · [Watch the video](https://brookewhatnall.com/router/#videoSlot) · [View the presentation (PDF)](assets/nextbike-router-presentation.pdf)
+[Try Bike Router](https://brookewhatnall.com/router/) · [Watch the video](https://brookewhatnall.com/router/#videoSlot) · [View the presentation (PDF)](assets/bike-router-presentation.pdf)
 
 These screenshots show how I check a station and open directions on Android. The streets are in Berlin, but the bike counts and route are fictional.
 
@@ -24,4 +24,4 @@ Check the streets around the next stop. On Android, **Choose navigation app** le
 
 Cropped screenshots from an offline Android demo. Basemap © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) and [Protomaps](https://protomaps.com/).
 
-[Back to Nextbike Router](README.md)
+[Back to Bike Router](README.md)

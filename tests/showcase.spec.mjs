@@ -20,9 +20,9 @@ const plan = page => page.getByRole('region', { name: 'Route preview' });
 const map = page => page.getByRole('region', { name: 'Station map' });
 const station = (page, name) => map(page).getByRole('button', { name: new RegExp(name) });
 
-test('distinguish the Nextbike Router exercise from the original walkthrough and film', async ({ page }) => {
-  await expect(page).toHaveTitle('Nextbike Router | Compare two delivery routes');
-  await expect(page.getByRole('link', {name:'Try Nextbike Router'})).toHaveAttribute('href','https://brookewhatnall.com/router/');
+test('distinguish the Bike Router exercise from the original walkthrough and film', async ({ page }) => {
+  await expect(page).toHaveTitle('Bike Router | Compare two delivery routes');
+  await expect(page.getByRole('link', {name:'Try Bike Router'})).toHaveAttribute('href','https://brookewhatnall.com/router/');
   await expect(page.getByRole('link', {name:'Watch the video'}).first()).toHaveAttribute('href','https://brookewhatnall.com/router/#videoSlot');
 });
 

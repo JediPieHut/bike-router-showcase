@@ -1,10 +1,10 @@
-# Nextbike Router: choosing the next stop
+# Bike Router: choosing the next stop
 
-[Try the Android walkthrough](https://brookewhatnall.com/router/) · [Watch the video](https://brookewhatnall.com/router/#videoSlot) · [View the presentation (PDF)](../assets/nextbike-router-presentation.pdf)
+[Try the Android walkthrough](https://brookewhatnall.com/router/) · [Watch the video](https://brookewhatnall.com/router/#videoSlot) · [View the presentation (PDF)](../assets/bike-router-presentation.pdf)
 
 A damaged bike can be just around the corner and still be the wrong one to pick up next. If my van is full, I need to drop a bike off first. By the time I get there, someone may have rented another bike on my list.
 
-I built an Android app for my bike-share shifts in Berlin. It plans around the space in the van and checks whether the next bikes are still there. I used AI coding agents to help write and review the code. On shift I tested the route suggestions and decided what needed changing.
+I built an Android app for my bike-share shifts in Berlin. It plans around the space in the van and checks whether the bikes at upcoming stops are still there. I used AI coding agents to help write and review the code. On shift I tested the route suggestions and decided what needed changing.
 
 ## What the Android planner was tested against
 
@@ -23,7 +23,7 @@ The ten-second OR-Tools search gives me a comparison, not a proven shortest rout
 
 ## Six bikes, three stations
 
-The [station simulator](https://jedipiehut.github.io/nextbike-router-showcase/site/) lets you try a different decision. Mill Gate has one bike and needs ten. Lark Square and Ferry Yard each need four more to reach their targets. You have six in the van.
+The [station simulator](https://jedipiehut.github.io/bike-router-showcase/site/) lets you try a different decision. Mill Gate has one bike and needs ten. Lark Square and Ferry Yard each need four more to reach their targets. You have six in the van.
 
 | Allocation rule | Drops | Simulated driving time |
 | --- | --- | ---: |
