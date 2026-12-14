@@ -122,3 +122,5 @@ The planner code used here is the same stop-ordering code that produced the orig
 | `test_benchmark.py` | Checks on the scenario file, the scoring, the exact solver and the saved routes |
 
 Road data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), routed with [OSRM](https://project-osrm.org/).
+
+[Back to Bike Router](https://jedipiehut.com/router/)
