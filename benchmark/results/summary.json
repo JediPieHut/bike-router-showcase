@@ -1,0 +1,777 @@
+{
+  "all": {
+    "scenarios": 45,
+    "methods": {
+      "nearest_first": {
+        "drive_minutes": {
+          "median": 73.113333,
+          "min": 33.791667,
+          "max": 120.421667,
+          "n": 45
+        },
+        "pct_saved_vs_nearest_first": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 45
+        },
+        "pct_gap_to_ortools": {
+          "median": 19.876854,
+          "min": 7.010553,
+          "max": 42.009473,
+          "n": 45
+        },
+        "planning_seconds": {
+          "median": 0.0004,
+          "min": 0.0001,
+          "max": 0.001,
+          "n": 45
+        },
+        "beats_nearest_first": 0,
+        "ties_ortools": 0,
+        "beats_ortools": 0
+      },
+      "nearest_road": {
+        "drive_minutes": {
+          "median": 72.673333,
+          "min": 32.603333,
+          "max": 111.798333,
+          "n": 45
+        },
+        "pct_saved_vs_nearest_first": {
+          "median": 1.544568,
+          "min": -16.607037,
+          "max": 16.471288,
+          "n": 45
+        },
+        "pct_gap_to_ortools": {
+          "median": 18.618684,
+          "min": 4.746663,
+          "max": 41.117653,
+          "n": 45
+        },
+        "planning_seconds": {
+          "median": 0.0001,
+          "min": 0.0,
+          "max": 0.0002,
+          "n": 45
+        },
+        "beats_nearest_first": 28,
+        "ties_ortools": 0,
+        "beats_ortools": 0
+      },
+      "router": {
+        "drive_minutes": {
+          "median": 66.973333,
+          "min": 31.443333,
+          "max": 109.53,
+          "n": 45
+        },
+        "pct_saved_vs_nearest_first": {
+          "median": 6.949445,
+          "min": -3.147877,
+          "max": 18.792299,
+          "n": 45
+        },
+        "pct_gap_to_ortools": {
+          "median": 10.199854,
+          "min": 0.0,
+          "max": 22.586674,
+          "n": 45
+        },
+        "planning_seconds": {
+          "median": 0.0523,
+          "min": 0.0024,
+          "max": 0.0843,
+          "n": 45
+        },
+        "beats_nearest_first": 42,
+        "ties_ortools": 1,
+        "beats_ortools": 0
+      },
+      "router_thorough": {
+        "drive_minutes": {
+          "median": 61.391667,
+          "min": 30.825,
+          "max": 100.231667,
+          "n": 45
+        },
+        "pct_saved_vs_nearest_first": {
+          "median": 13.309412,
+          "min": 1.891166,
+          "max": 25.377262,
+          "n": 45
+        },
+        "pct_gap_to_ortools": {
+          "median": 2.484,
+          "min": 0.0,
+          "max": 9.587487,
+          "n": 45
+        },
+        "planning_seconds": {
+          "median": 0.8804,
+          "min": 0.0526,
+          "max": 5.2018,
+          "n": 45
+        },
+        "beats_nearest_first": 45,
+        "ties_ortools": 10,
+        "beats_ortools": 0
+      },
+      "ortools_1s": {
+        "drive_minutes": {
+          "median": 59.975,
+          "min": 30.825,
+          "max": 94.31,
+          "n": 45
+        },
+        "pct_saved_vs_nearest_first": {
+          "median": 15.643962,
+          "min": 6.551272,
+          "max": 28.290867,
+          "n": 45
+        },
+        "pct_gap_to_ortools": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 4.505527,
+          "n": 45
+        },
+        "planning_seconds": {
+          "median": 1.0009,
+          "min": 1.0007,
+          "max": 1.0664,
+          "n": 45
+        },
+        "beats_nearest_first": 45,
+        "ties_ortools": 31,
+        "beats_ortools": 0
+      },
+      "ortools": {
+        "drive_minutes": {
+          "median": 59.975,
+          "min": 30.825,
+          "max": 93.483333,
+          "n": 45
+        },
+        "pct_saved_vs_nearest_first": {
+          "median": 16.581061,
+          "min": 6.551272,
+          "max": 29.582163,
+          "n": 45
+        },
+        "pct_gap_to_ortools": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 45
+        },
+        "planning_seconds": {
+          "median": 10.0011,
+          "min": 10.0008,
+          "max": 10.0758,
+          "n": 45
+        },
+        "beats_nearest_first": 45,
+        "ties_ortools": 45,
+        "beats_ortools": 0
+      }
+    }
+  },
+  "15": {
+    "scenarios": 15,
+    "methods": {
+      "nearest_first": {
+        "drive_minutes": {
+          "median": 41.195,
+          "min": 33.791667,
+          "max": 53.718333,
+          "n": 15
+        },
+        "pct_saved_vs_nearest_first": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 15
+        },
+        "pct_gap_to_ortools": {
+          "median": 9.604315,
+          "min": 7.151262,
+          "max": 29.959351,
+          "n": 15
+        },
+        "planning_seconds": {
+          "median": 0.0001,
+          "min": 0.0001,
+          "max": 0.0001,
+          "n": 15
+        },
+        "beats_nearest_first": 0,
+        "ties_ortools": 0,
+        "beats_ortools": 0
+      },
+      "nearest_road": {
+        "drive_minutes": {
+          "median": 44.483333,
+          "min": 32.603333,
+          "max": 56.38,
+          "n": 15
+        },
+        "pct_saved_vs_nearest_first": {
+          "median": 0.049624,
+          "min": -14.421669,
+          "max": 10.026122,
+          "n": 15
+        },
+        "pct_gap_to_ortools": {
+          "median": 13.125931,
+          "min": 4.746663,
+          "max": 26.810616,
+          "n": 15
+        },
+        "planning_seconds": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 15
+        },
+        "beats_nearest_first": 8,
+        "ties_ortools": 0,
+        "beats_ortools": 0
+      },
+      "router": {
+        "drive_minutes": {
+          "median": 38.693333,
+          "min": 31.443333,
+          "max": 51.821667,
+          "n": 15
+        },
+        "pct_saved_vs_nearest_first": {
+          "median": 6.768621,
+          "min": -3.147877,
+          "max": 14.511583,
+          "n": 15
+        },
+        "pct_gap_to_ortools": {
+          "median": 2.602462,
+          "min": 0.0,
+          "max": 16.557955,
+          "n": 15
+        },
+        "planning_seconds": {
+          "median": 0.005,
+          "min": 0.0024,
+          "max": 0.0091,
+          "n": 15
+        },
+        "beats_nearest_first": 14,
+        "ties_ortools": 1,
+        "beats_ortools": 0
+      },
+      "router_thorough": {
+        "drive_minutes": {
+          "median": 38.183333,
+          "min": 30.825,
+          "max": 44.595,
+          "n": 15
+        },
+        "pct_saved_vs_nearest_first": {
+          "median": 8.762716,
+          "min": 1.891166,
+          "max": 23.052863,
+          "n": 15
+        },
+        "pct_gap_to_ortools": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 5.124853,
+          "n": 15
+        },
+        "planning_seconds": {
+          "median": 0.075,
+          "min": 0.0526,
+          "max": 0.0962,
+          "n": 15
+        },
+        "beats_nearest_first": 15,
+        "ties_ortools": 9,
+        "beats_ortools": 0
+      },
+      "ortools_1s": {
+        "drive_minutes": {
+          "median": 37.98,
+          "min": 30.825,
+          "max": 44.46,
+          "n": 15
+        },
+        "pct_saved_vs_nearest_first": {
+          "median": 8.762716,
+          "min": 6.673987,
+          "max": 23.052863,
+          "n": 15
+        },
+        "pct_gap_to_ortools": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 15
+        },
+        "planning_seconds": {
+          "median": 1.0008,
+          "min": 1.0007,
+          "max": 1.0664,
+          "n": 15
+        },
+        "beats_nearest_first": 15,
+        "ties_ortools": 15,
+        "beats_ortools": 0
+      },
+      "ortools": {
+        "drive_minutes": {
+          "median": 37.98,
+          "min": 30.825,
+          "max": 44.46,
+          "n": 15
+        },
+        "pct_saved_vs_nearest_first": {
+          "median": 8.762716,
+          "min": 6.673987,
+          "max": 23.052863,
+          "n": 15
+        },
+        "pct_gap_to_ortools": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 15
+        },
+        "planning_seconds": {
+          "median": 10.0009,
+          "min": 10.0008,
+          "max": 10.0758,
+          "n": 15
+        },
+        "beats_nearest_first": 15,
+        "ties_ortools": 15,
+        "beats_ortools": 0
+      }
+    }
+  },
+  "30": {
+    "scenarios": 15,
+    "methods": {
+      "nearest_first": {
+        "drive_minutes": {
+          "median": 73.113333,
+          "min": 54.623333,
+          "max": 96.343333,
+          "n": 15
+        },
+        "pct_saved_vs_nearest_first": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 15
+        },
+        "pct_gap_to_ortools": {
+          "median": 21.019842,
+          "min": 7.010553,
+          "max": 37.281281,
+          "n": 15
+        },
+        "planning_seconds": {
+          "median": 0.0004,
+          "min": 0.0004,
+          "max": 0.0004,
+          "n": 15
+        },
+        "beats_nearest_first": 0,
+        "ties_ortools": 0,
+        "beats_ortools": 0
+      },
+      "nearest_road": {
+        "drive_minutes": {
+          "median": 72.673333,
+          "min": 55.473333,
+          "max": 93.781667,
+          "n": 15
+        },
+        "pct_saved_vs_nearest_first": {
+          "median": 0.769199,
+          "min": -16.607037,
+          "max": 16.316516,
+          "n": 15
+        },
+        "pct_gap_to_ortools": {
+          "median": 18.463378,
+          "min": 7.186513,
+          "max": 41.117653,
+          "n": 15
+        },
+        "planning_seconds": {
+          "median": 0.0001,
+          "min": 0.0001,
+          "max": 0.0001,
+          "n": 15
+        },
+        "beats_nearest_first": 9,
+        "ties_ortools": 0,
+        "beats_ortools": 0
+      },
+      "router": {
+        "drive_minutes": {
+          "median": 66.973333,
+          "min": 49.165,
+          "max": 87.765,
+          "n": 15
+        },
+        "pct_saved_vs_nearest_first": {
+          "median": 9.992677,
+          "min": -1.29469,
+          "max": 18.007183,
+          "n": 15
+        },
+        "pct_gap_to_ortools": {
+          "median": 7.613214,
+          "min": 5.40342,
+          "max": 22.586674,
+          "n": 15
+        },
+        "planning_seconds": {
+          "median": 0.0523,
+          "min": 0.0193,
+          "max": 0.0546,
+          "n": 15
+        },
+        "beats_nearest_first": 13,
+        "ties_ortools": 0,
+        "beats_ortools": 0
+      },
+      "router_thorough": {
+        "drive_minutes": {
+          "median": 61.391667,
+          "min": 46.25,
+          "max": 82.005,
+          "n": 15
+        },
+        "pct_saved_vs_nearest_first": {
+          "median": 15.329224,
+          "min": 4.500839,
+          "max": 25.377262,
+          "n": 15
+        },
+        "pct_gap_to_ortools": {
+          "median": 2.451926,
+          "min": 0.0,
+          "max": 9.587487,
+          "n": 15
+        },
+        "planning_seconds": {
+          "median": 0.8804,
+          "min": 0.5214,
+          "max": 1.1161,
+          "n": 15
+        },
+        "beats_nearest_first": 15,
+        "ties_ortools": 1,
+        "beats_ortools": 0
+      },
+      "ortools_1s": {
+        "drive_minutes": {
+          "median": 59.975,
+          "min": 46.25,
+          "max": 79.641667,
+          "n": 15
+        },
+        "pct_saved_vs_nearest_first": {
+          "median": 17.368922,
+          "min": 6.551272,
+          "max": 27.156857,
+          "n": 15
+        },
+        "pct_gap_to_ortools": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 15
+        },
+        "planning_seconds": {
+          "median": 1.0009,
+          "min": 1.0009,
+          "max": 1.001,
+          "n": 15
+        },
+        "beats_nearest_first": 15,
+        "ties_ortools": 15,
+        "beats_ortools": 0
+      },
+      "ortools": {
+        "drive_minutes": {
+          "median": 59.975,
+          "min": 46.25,
+          "max": 79.641667,
+          "n": 15
+        },
+        "pct_saved_vs_nearest_first": {
+          "median": 17.368922,
+          "min": 6.551272,
+          "max": 27.156857,
+          "n": 15
+        },
+        "pct_gap_to_ortools": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 15
+        },
+        "planning_seconds": {
+          "median": 10.0011,
+          "min": 10.001,
+          "max": 10.0015,
+          "n": 15
+        },
+        "beats_nearest_first": 15,
+        "ties_ortools": 15,
+        "beats_ortools": 0
+      }
+    }
+  },
+  "45": {
+    "scenarios": 15,
+    "methods": {
+      "nearest_first": {
+        "drive_minutes": {
+          "median": 100.351667,
+          "min": 88.791667,
+          "max": 120.421667,
+          "n": 15
+        },
+        "pct_saved_vs_nearest_first": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 15
+        },
+        "pct_gap_to_ortools": {
+          "median": 21.908068,
+          "min": 17.009611,
+          "max": 42.009473,
+          "n": 15
+        },
+        "planning_seconds": {
+          "median": 0.0009,
+          "min": 0.0009,
+          "max": 0.001,
+          "n": 15
+        },
+        "beats_nearest_first": 0,
+        "ties_ortools": 0,
+        "beats_ortools": 0
+      },
+      "nearest_road": {
+        "drive_minutes": {
+          "median": 98.801667,
+          "min": 86.265,
+          "max": 111.798333,
+          "n": 15
+        },
+        "pct_saved_vs_nearest_first": {
+          "median": 2.43878,
+          "min": -2.017832,
+          "max": 16.471288,
+          "n": 15
+        },
+        "pct_gap_to_ortools": {
+          "median": 20.168965,
+          "min": 12.681182,
+          "max": 24.328468,
+          "n": 15
+        },
+        "planning_seconds": {
+          "median": 0.0002,
+          "min": 0.0002,
+          "max": 0.0002,
+          "n": 15
+        },
+        "beats_nearest_first": 11,
+        "ties_ortools": 0,
+        "beats_ortools": 0
+      },
+      "router": {
+        "drive_minutes": {
+          "median": 93.543333,
+          "min": 82.318333,
+          "max": 109.53,
+          "n": 15
+        },
+        "pct_saved_vs_nearest_first": {
+          "median": 6.829175,
+          "min": 0.176201,
+          "max": 18.792299,
+          "n": 15
+        },
+        "pct_gap_to_ortools": {
+          "median": 15.47266,
+          "min": 9.941013,
+          "max": 18.20596,
+          "n": 15
+        },
+        "planning_seconds": {
+          "median": 0.0802,
+          "min": 0.0791,
+          "max": 0.0843,
+          "n": 15
+        },
+        "beats_nearest_first": 15,
+        "ties_ortools": 0,
+        "beats_ortools": 0
+      },
+      "router_thorough": {
+        "drive_minutes": {
+          "median": 88.865,
+          "min": 77.113333,
+          "max": 100.231667,
+          "n": 15
+        },
+        "pct_saved_vs_nearest_first": {
+          "median": 13.370377,
+          "min": 8.650545,
+          "max": 24.389299,
+          "n": 15
+        },
+        "pct_gap_to_ortools": {
+          "median": 6.658439,
+          "min": 1.869812,
+          "max": 8.73414,
+          "n": 15
+        },
+        "planning_seconds": {
+          "median": 4.3045,
+          "min": 3.4195,
+          "max": 5.2018,
+          "n": 15
+        },
+        "beats_nearest_first": 15,
+        "ties_ortools": 0,
+        "beats_ortools": 0
+      },
+      "ortools_1s": {
+        "drive_minutes": {
+          "median": 84.11,
+          "min": 75.435,
+          "max": 94.31,
+          "n": 15
+        },
+        "pct_saved_vs_nearest_first": {
+          "median": 16.659707,
+          "min": 13.50645,
+          "max": 28.290867,
+          "n": 15
+        },
+        "pct_gap_to_ortools": {
+          "median": 2.356159,
+          "min": 0.0,
+          "max": 4.505527,
+          "n": 15
+        },
+        "planning_seconds": {
+          "median": 1.0012,
+          "min": 1.0011,
+          "max": 1.0013,
+          "n": 15
+        },
+        "beats_nearest_first": 15,
+        "ties_ortools": 1,
+        "beats_ortools": 0
+      },
+      "ortools": {
+        "drive_minutes": {
+          "median": 81.806667,
+          "min": 73.428333,
+          "max": 93.483333,
+          "n": 15
+        },
+        "pct_saved_vs_nearest_first": {
+          "median": 17.970974,
+          "min": 14.536935,
+          "max": 29.582163,
+          "n": 15
+        },
+        "pct_gap_to_ortools": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 15
+        },
+        "planning_seconds": {
+          "median": 10.0013,
+          "min": 10.0013,
+          "max": 10.0023,
+          "n": 15
+        },
+        "beats_nearest_first": 15,
+        "ties_ortools": 15,
+        "beats_ortools": 0
+      }
+    }
+  },
+  "proven_shortest": {
+    "scenarios": 15,
+    "methods": {
+      "nearest_first": {
+        "matched": 0,
+        "pct_above": {
+          "median": 9.604315,
+          "min": 7.151262,
+          "max": 29.959351,
+          "n": 15
+        }
+      },
+      "nearest_road": {
+        "matched": 0,
+        "pct_above": {
+          "median": 13.125931,
+          "min": 4.746663,
+          "max": 26.810616,
+          "n": 15
+        }
+      },
+      "router": {
+        "matched": 1,
+        "pct_above": {
+          "median": 2.602462,
+          "min": 0.0,
+          "max": 16.557955,
+          "n": 15
+        }
+      },
+      "router_thorough": {
+        "matched": 9,
+        "pct_above": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 5.124853,
+          "n": 15
+        }
+      },
+      "ortools_1s": {
+        "matched": 15,
+        "pct_above": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 15
+        }
+      },
+      "ortools": {
+        "matched": 15,
+        "pct_above": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 15
+        }
+      }
+    }
+  }
+}

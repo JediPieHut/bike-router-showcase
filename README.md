@@ -16,7 +16,24 @@ The last part of the video shows an idea for forecasting demand. I have not buil
 
 ## How much difference does the order make?
 
-On the same 30 fictional stops, choosing the nearest bike by straight-line distance meant 72.6 minutes of estimated driving. Bike Router planned a route of 57.2 minutes in 0.07 seconds. The [comparison](docs/CASE-STUDY.md#what-the-android-planner-was-tested-against) measures driving time, not the length of a shift.
+On one set of 30 fictional stops, choosing the nearest bike by straight-line distance meant 72.6 minutes of estimated driving. Bike Router planned a route of 57.2 minutes in 0.07 seconds. The [comparison](docs/CASE-STUDY.md#what-the-android-planner-was-tested-against) measures driving time, not the length of a shift. It was also one layout, and a good one for the planner.
+
+## Rerun on 45 random layouts
+
+I reran the comparison on 45 made-up layouts in the same part of Berlin, 15 each with 15, 30 and 45 stops. It runs the Python stop-ordering code behind the original example, not the Android app. The layouts and road times are saved, so anyone can check every route. Median across all 45, with the range in brackets:
+
+| | Less driving than nearest-first | Longer than OR-Tools (10 s) | Planning time |
+| --- | ---: | ---: | ---: |
+| Router, quick | 6.9% (-3.1% to 18.8%) | 10.2% (0% to 22.6%) | 0.05 s |
+| Router, thorough | 13.3% (1.9% to 25.4%) | 2.5% (0% to 9.6%) | 0.9 s (up to 5.2 s) |
+| OR-Tools, 1 s limit | 15.6% (6.6% to 28.3%) | 0.0% (0% to 4.5%) | 1 s |
+| OR-Tools, 10 s limit | 16.6% (6.6% to 29.6%) | · | 10 s |
+
+![Less estimated driving than nearest-first in each of the 45 layouts](benchmark/results/chart.svg)
+
+The quick setting is the weak spot. It stops after 4,000 route checks, and with 45 stops it ends up a median 15.5% behind OR-Tools. The thorough setting brings that down to 6.7% in about four seconds. OR-Tools with a one-second limit did better than both Router settings. These are OSRM driving estimates on fictional stops, not timed shifts.
+
+[Method, versions and script](benchmark/README.md) · [Every route (CSV)](benchmark/results/runs.csv)
 
 ## Compare two deliveries
 
