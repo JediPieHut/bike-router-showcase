@@ -20,7 +20,7 @@ On one set of 30 fictional stops, choosing the nearest bike by straight-line dis
 
 ## Rerun on 45 random layouts
 
-I reran the comparison on 45 made-up layouts in the same part of Berlin, 15 each with 15, 30 and 45 stops. It runs the Python stop-ordering code behind the original example, not the Android app. The layouts and road times are saved, so anyone can check every route. Median across all 45, with the range in brackets:
+I reran the comparison on 45 made-up layouts in the same part of Berlin, 15 each with 15, 30 and 45 stops. It runs the app’s Python stop-ordering code on a desktop, not the Android app itself. A standard battery-swap route in the app uses the quick setting, and pickup routes use the thorough one. The layouts and road times are saved, so anyone can check every route. Median across all 45, with the range in brackets:
 
 | | Less driving than nearest-first | Longer than OR-Tools (10 s) | Planning time |
 | --- | ---: | ---: | ---: |
