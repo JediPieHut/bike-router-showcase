@@ -22,8 +22,8 @@ const station = (page, name) => map(page).getByRole('button', { name: new RegExp
 
 test('distinguish the Bike Router exercise from the original walkthrough and film', async ({ page }) => {
   await expect(page).toHaveTitle('Bike Router | Compare two delivery routes');
-  await expect(page.getByRole('link', {name:'Try Bike Router'})).toHaveAttribute('href','https://brookewhatnall.com/router/');
-  await expect(page.getByRole('link', {name:'Watch the video'}).first()).toHaveAttribute('href','https://brookewhatnall.com/router/#videoSlot');
+  await expect(page.getByRole('link', {name:'Try Bike Router'})).toHaveAttribute('href','https://jedipiehut.com/router/');
+  await expect(page.getByRole('link', {name:'Watch the video'}).first()).toHaveAttribute('href','https://jedipiehut.com/router/#videoSlot');
 });
 
 test('inspect a station count and its target using the keyboard', async ({ page }) => {

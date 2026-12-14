@@ -1,6 +1,6 @@
 # Bike Router: choosing the next stop
 
-[Try the Android walkthrough](https://brookewhatnall.com/router/) · [Watch the video](https://brookewhatnall.com/router/#videoSlot) · [View the presentation (PDF)](../assets/bike-router-presentation.pdf)
+[Try the Android walkthrough](https://jedipiehut.com/router/) · [Watch the video](https://jedipiehut.com/router/#videoSlot) · [View the presentation (PDF)](../assets/bike-router-presentation.pdf)
 
 A damaged bike can be just around the corner and still be the wrong one to pick up next. If my van is full, I need to drop a bike off first. By the time I get there, someone may have rented another bike on my list.
 

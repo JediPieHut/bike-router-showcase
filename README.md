@@ -1,16 +1,16 @@
 # Bike Router
 
-[Interactive demo](https://brookewhatnall.com/router/) and [video](https://brookewhatnall.com/router/#videoSlot), with fictional bikes in Prenzlauer Berg.
+[Interactive demo](https://jedipiehut.com/router/) and [video](https://jedipiehut.com/router/#videoSlot), with fictional bikes in Prenzlauer Berg.
 
 I built this Android route planner for my own bike-share service shifts. When the van is full, a nearby pickup has to wait until a delivery frees space. A bike can be rented while I am driving to it. I use AI coding agents, choose what to build and test it on shift. Within two weeks I was using a prototype daily.
 
 [View the presentation (PDF)](assets/bike-router-presentation.pdf) · [See the Android screenshots](WALKTHROUGH.md) · [Read the case study](docs/CASE-STUDY.md)
 
-[![Android demo showing station balances, a stop preview and the map](assets/cover.jpg)](https://brookewhatnall.com/router/)
+[![Android demo showing station balances, a stop preview and the map](assets/cover.jpg)](https://jedipiehut.com/router/)
 
 ## Try a battery swap
 
-Open the [guided tour](https://brookewhatnall.com/router/#stage) and choose **Plan battery swaps**. On a phone, tap **Tour** first. Follow the van to the next stop, then hold a pin to change the order. The demo uses fictional bikes and the same map style as the Android app.
+Open the [guided tour](https://jedipiehut.com/router/#stage) and choose **Plan battery swaps**. On a phone, tap **Tour** first. Follow the van to the next stop, then hold a pin to change the order. The demo uses fictional bikes and the same map style as the Android app.
 
 The last part of the video shows an idea for forecasting demand. I have not built or tested that part.
 
