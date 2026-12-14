@@ -2,7 +2,7 @@
 
 [Interactive demo](https://jedipiehut.com/router/) and [video](https://jedipiehut.com/router/#videoSlot), with fictional bikes in Prenzlauer Berg.
 
-I built this Android route planner for my own bike-share service shifts. When the van is full, a nearby pickup has to wait until a delivery frees space. A bike can be rented while I am driving to it. I use AI coding agents, choose what to build and test it on shift. Within two weeks I was using a prototype daily.
+I built this Android route planner for bike-share service work. When the van is full, a nearby pickup has to wait until a delivery frees space, and stops can change while you drive. I use AI coding agents, choose what to build and test the result.
 
 [View the presentation (PDF)](assets/bike-router-presentation.pdf) · [See the Android screenshots](WALKTHROUGH.md) · [Read the case study](docs/CASE-STUDY.md)
 
@@ -71,6 +71,6 @@ If you already have Chromium, set `CHROMIUM_PATH` to its executable instead of i
 
 I built this independently. No bike-share operator endorses it.
 
-The simulator uses the bike symbol and pins from the full demo. It has its own routing code, fictional roads and invented travel times. The Android source, APK and live integrations are private.
+The simulator uses the bike symbol and pins from the full demo. It has its own routing code, fictional roads and invented travel times. The Android source and APK are private.
 
 Android basemap © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) and [Protomaps](https://protomaps.com/).

@@ -2,13 +2,11 @@
 
 [Try the Android walkthrough](https://jedipiehut.com/router/) · [Watch the video](https://jedipiehut.com/router/#videoSlot) · [View the presentation (PDF)](../assets/bike-router-presentation.pdf)
 
-A damaged bike can be just around the corner and still be the wrong one to pick up next. If my van is full, I need to drop a bike off first. By the time I get there, someone may have rented another bike on my list.
+A damaged bike can be just around the corner and still be the wrong one to pick up next. If my van is full, I need to drop a bike off first. By the time I get there, the job may have changed.
 
-I built an Android app for my bike-share shifts in Berlin. It plans around the space in the van and checks whether the bikes at upcoming stops are still there. I used AI coding agents to help write and review the code. On shift I tested the route suggestions and decided what needed changing.
+I built an Android route planner for bike-share van work in Berlin. It plans around the space in the van and can replan when a stop changes. I used AI coding agents to help write and review the code. I tested the route suggestions and decided what needed changing.
 
 ## What the Android planner was tested against
-
-Over several shifts I managed 50 battery swaps in six hours, where 50 in an eight-hour shift used to be a struggle. That is about 25% less time, by my own count. It is not a controlled trial.
 
 To test the route order on its own, I ran the app’s Python stop-ordering code on a desktop, not the Android app itself. It planned 45 made-up layouts in Prenzlauer Berg and Mitte, 15 each with 15, 30 and 45 stops. OSRM estimated the driving time along Berlin roads, and every route started in the same place and ended at its last stop. The planner has a quick and a thorough setting. A standard battery-swap route in the app uses the quick one, and pickup routes use the thorough one.
 
@@ -21,11 +19,11 @@ Median across the 45 layouts, with the range in brackets:
 | Google OR-Tools, 1 s limit | 15.6% (6.6% to 28.3%) | 0.0% (0% to 4.5%) | 1 s |
 | Google OR-Tools, 10 s limit | 16.6% (6.6% to 29.6%) | · | 10 s |
 
-The quick setting stops after 4,000 route checks, and with 45 stops it fell a median 15.5% behind OR-Tools. OR-Tools with a one-second limit beat both settings, so the next step is trying it inside the planner. If a bike moves, the route may need to change again before I reach it. That is why I tested how quickly the app could give me a new plan.
+The quick setting stops after 4,000 route checks, and with 45 stops it fell a median 15.5% behind OR-Tools. OR-Tools with a one-second limit beat both settings, so the next step is trying it inside the planner. If a stop changes, the route may need to change again before I reach it. That is why I tested how quickly the app could give me a new plan.
 
 An earlier single comparison on 30 stops (72.6 minutes down to 57.2) was one layout, and a good one for the planner. The [benchmark README](../benchmark/README.md) has the method, versions, script and every route.
 
-Parking, time spent working on bikes and changes in traffic all affect a shift. I used the app at work, but I did not measure whole shifts in a controlled trial or test it across a team.
+Parking, time spent working on bikes and changes in traffic all affect a real route. These tests measure stop order only, not whole shifts or a team.
 
 ## Six bikes, three stations
 

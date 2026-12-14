@@ -1,6 +1,6 @@
 # Shift log template
 
-A blank log for recording real shifts with the app, one row per shift, for two to three weeks. It holds counts and rough guesses only. Filled-in logs stay private and are not part of this repository.
+A blank template for comparing route plans, one row per route. It holds counts and rough estimates only. Use fictional examples in this repository.
 
 [shift-log-template.csv](shift-log-template.csv) has these columns:
 
@@ -11,7 +11,7 @@ A blank log for recording real shifts with the app, one row per shift, for two t
 | `stops_done` | Stops finished |
 | `bikes_moved` | Bikes picked up or dropped off |
 | `replans` | Times the route was planned again during the shift |
-| `rough_minutes_saved` | A guess in minutes against planning the same shift without the app. Leave it blank when there is no fair guess. |
+| `rough_minutes_saved` | An estimate in minutes against planning the same route another way. Leave it blank when there is no fair guess. |
 | `notes` | Anything that changed the shift, such as a closed road, a full van or a bike that had already gone |
 
 Leave out addresses, bike numbers, station names, colleagues and the operator's name.
