@@ -6,7 +6,7 @@ A damaged bike can be just around the corner and still be the wrong one to pick 
 
 I built an Android route planner for bike-share van work in Berlin. It plans around the space in the van and can replan when a stop changes. I used AI coding agents to help write and review the code. I tested the route suggestions and decided what needed changing.
 
-## What the Android planner was tested against
+## How I tested the stop order (desktop benchmark)
 
 To test the route order on its own, I ran the app’s Python stop-ordering code on a desktop, not the Android app itself. It planned 45 made-up layouts in Prenzlauer Berg and Mitte, 15 each with 15, 30 and 45 stops. OSRM estimated the driving time along Berlin roads, and every route started in the same place and ended at its last stop. The planner has a quick and a thorough setting. A standard battery-swap route in the app uses the quick one, and pickup routes use the thorough one.
 

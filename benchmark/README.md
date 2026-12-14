@@ -43,7 +43,7 @@ With 15 stops the shortest possible route can be worked out exactly (`run_benchm
 
 Full tables for each group are in [results/summary.md](results/summary.md). Every route is in [results/runs.csv](results/runs.csv).
 
-The original 30-stop example in the [case study](../docs/CASE-STUDY.md#what-the-android-planner-was-tested-against) (72.6 minutes down to 57.2, about 21% less) used a different layout taken from the demo. The quick Router setting did not save that much in any of these 45 random scenarios, so treat that example as a good case rather than a typical one.
+The original 30-stop example in the [case study](../docs/CASE-STUDY.md#how-i-tested-the-stop-order-desktop-benchmark) (72.6 minutes down to 57.2, about 21% less) used a different layout taken from the demo. The quick Router setting did not save that much in any of these 45 random scenarios, so treat that example as a good case rather than a typical one.
 
 ## Setup
 

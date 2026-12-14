@@ -16,7 +16,7 @@ The last part of the video shows an idea for forecasting demand. I have not buil
 
 ## How much difference does the order make?
 
-On one set of 30 fictional stops, choosing the nearest bike by straight-line distance meant 72.6 minutes of estimated driving. Bike Router planned a route of 57.2 minutes in 0.07 seconds. The [comparison](docs/CASE-STUDY.md#what-the-android-planner-was-tested-against) measures driving time, not the length of a shift. It was also one layout, and a good one for the planner.
+On one set of 30 fictional stops, choosing the nearest bike by straight-line distance meant 72.6 minutes of estimated driving. Bike Router planned a route of 57.2 minutes in 0.07 seconds. The [comparison](docs/CASE-STUDY.md#how-i-tested-the-stop-order-desktop-benchmark) measures driving time, not the length of a shift. It was also one layout, and a good one for the planner.
 
 ## Rerun on 45 random layouts
 
